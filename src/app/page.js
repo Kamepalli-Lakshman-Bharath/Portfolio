@@ -1,3 +1,4 @@
+import { ScrollProgressBar } from "@/components/ui/MotionPrimitives";
 import HeroSection from "@/components/sections/HeroSection";
 import SnapshotsSection from "@/components/sections/SnapshotsSection";
 import ExperienceSkillsSection from "@/components/sections/ExperienceSkillsSection";
@@ -6,12 +7,16 @@ import AboutContactSection from "@/components/sections/AboutContactSection";
 
 export default function Home() {
   return (
-    <main>
-      <HeroSection />
-      <SnapshotsSection />
-      <ExperienceSkillsSection />
-      <EducationCertificatesSection />
-      <AboutContactSection />
-    </main>
+    <>
+      <div className="studio-backdrop" aria-hidden="true" />
+      <ScrollProgressBar />
+      <main>
+        <HeroSection />
+        <SnapshotsSection />
+        <ExperienceSkillsSection />
+        <EducationCertificatesSection />
+        <AboutContactSection />
+      </main>
+    </>
   );
 }
