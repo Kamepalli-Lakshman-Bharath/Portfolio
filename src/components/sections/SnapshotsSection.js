@@ -231,7 +231,7 @@ export default function SnapshotsSection() {
                   <p className="project-desc">{project.description}</p>
 
                   <div className="project-footer">
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center" }}>
                       {project.live && (
                         <a
                           href={project.live}
@@ -255,6 +255,21 @@ export default function SnapshotsSection() {
                           <Code2 size={13} />
                           <span>Code</span>
                         </a>
+                      )}
+                      {!project.live && !project.github && (
+                        <span
+                          style={{
+                            fontFamily: "var(--font-mono), monospace",
+                            fontSize: "11px",
+                            color: "var(--ink-muted)",
+                            padding: "5px 10px",
+                            borderRadius: "9999px",
+                            background: "rgba(255,255,255,0.04)",
+                            border: "1px solid var(--border-subtle)",
+                          }}
+                        >
+                          Enterprise · Private
+                        </span>
                       )}
                     </div>
 
