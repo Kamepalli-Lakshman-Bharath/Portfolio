@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from "react";
 import {
-  Activity,
   ArrowUpRight,
   BarChart3,
   BookOpen,
@@ -27,63 +26,15 @@ const FILTER_OPTIONS = [
   { id: "mern", label: "MERN & React" },
 ];
 
-const PREVIEW_META = {
-  "ai-cad": {
-    icon: Cpu,
-    badge: "OCR · Celery + Redis",
-    accent: "#FF5D47",
-    bars: [78, 92, 65, 88],
-    metrics: ["PDF Sheets", "Door AI", "Async Queue"],
-  },
-  lms: {
-    icon: BookOpen,
-    badge: "Django REST · Firebase",
-    accent: "#FFB020",
-    bars: [85, 72, 94, 80],
-    metrics: ["Live Batches", "Quizzes", "CloudFront"],
-  },
-  realestate: {
-    icon: MapPin,
-    badge: "Next.js · Cognito · Stripe",
-    accent: "#FF5D47",
-    bars: [90, 68, 84, 96],
-    metrics: ["Map Search", "RBAC Auth", "Admin Grid"],
-  },
-  mvp: {
-    icon: Layers,
-    badge: "React · Node.js",
-    accent: "#FFB020",
-    bars: [70, 86, 76, 91],
-    metrics: ["Onboarding", "REST API", "Modular UI"],
-  },
-  nextjs: {
-    icon: Terminal,
-    badge: "App Router · TypeScript",
-    accent: "#FF5D47",
-    bars: [88, 95, 79, 84],
-    metrics: ["RSC", "Type-Safe", "Vercel Edge"],
-  },
-  ecommerce: {
-    icon: ShoppingBag,
-    badge: "MERN · Cart Persistence",
-    accent: "#FFB020",
-    bars: [74, 89, 82, 93],
-    metrics: ["Catalog", "Cart State", "Express API"],
-  },
-  movies: {
-    icon: Film,
-    badge: "React · REST Discovery",
-    accent: "#FF5D47",
-    bars: [82, 76, 91, 69],
-    metrics: ["Trending", "Genre Filter", "Live Search"],
-  },
-  analytics: {
-    icon: BarChart3,
-    badge: "Python · EV Telemetry",
-    accent: "#FFB020",
-    bars: [64, 79, 88, 97],
-    metrics: ["EV Range", "Adoption", "Datasets"],
-  },
+const PLACEHOLDER_ICON_MAP = {
+  "ai-cad": { icon: Cpu, accent: "#FF5D47" },
+  lms: { icon: BookOpen, accent: "#FFB020" },
+  realestate: { icon: MapPin, accent: "#FF5D47" },
+  mvp: { icon: Layers, accent: "#FFB020" },
+  nextjs: { icon: Terminal, accent: "#FF5D47" },
+  ecommerce: { icon: ShoppingBag, accent: "#FFB020" },
+  movies: { icon: Film, accent: "#FF5D47" },
+  analytics: { icon: BarChart3, accent: "#FFB020" },
 };
 
 function ProjectVisualPreview({ project, modal = false }) {
@@ -109,152 +60,59 @@ function ProjectVisualPreview({ project, modal = false }) {
     );
   }
 
-  const meta = PREVIEW_META[project.previewVariant] ?? PREVIEW_META.nextjs;
+  const meta = PLACEHOLDER_ICON_MAP[project.previewVariant] ?? {
+    icon: Code2,
+    accent: "#FF5D47",
+  };
   const Icon = meta.icon;
 
   return (
     <div
       style={{
         width: "100%",
-        height: modal ? "210px" : "100%",
+        height: modal ? "200px" : "100%",
         background:
-          "radial-gradient(circle at 80% 18%, rgba(255,93,71,0.16), transparent 55%), radial-gradient(circle at 18% 85%, rgba(255,176,32,0.12), transparent 55%), #121218",
-        padding: "14px",
+          "radial-gradient(circle at 50% 45%, rgba(255,93,71,0.12), rgba(255,176,32,0.05) 42%, #111116 78%)",
         display: "flex",
         flexDirection: "column",
-        justifyContent: "space-between",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: "10px",
+        padding: "16px",
         borderBottom: modal ? "1px solid var(--border-subtle)" : undefined,
       }}
     >
       <div
         style={{
+          width: "56px",
+          height: "56px",
+          borderRadius: "16px",
+          background: "rgba(255,255,255,0.04)",
+          border: "1px solid rgba(255,255,255,0.1)",
           display: "flex",
           alignItems: "center",
-          justifyContent: "space-between",
-          gap: "8px",
-          paddingBottom: "8px",
-          borderBottom: "1px solid rgba(255,255,255,0.06)",
+          justifyContent: "center",
+          color: meta.accent,
+          boxShadow: "0 10px 30px rgba(0,0,0,0.35)",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "5px" }}>
-          <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "rgba(255,255,255,0.22)" }} />
-          <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "rgba(255,255,255,0.22)" }} />
-          <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "rgba(255,255,255,0.22)" }} />
-        </div>
+        <Icon size={26} strokeWidth={1.75} />
+      </div>
+      {project.previewHost && (
         <span
           style={{
             fontFamily: "var(--font-mono), monospace",
-            fontSize: "10px",
+            fontSize: "10.5px",
             color: "var(--ink-muted)",
-            background: "rgba(255,255,255,0.04)",
-            border: "1px solid rgba(255,255,255,0.07)",
-            borderRadius: "9999px",
-            padding: "2px 9px",
-            maxWidth: "70%",
+            maxWidth: "85%",
             overflow: "hidden",
             textOverflow: "ellipsis",
             whiteSpace: "nowrap",
           }}
         >
-          {project.previewHost || project.title}
+          {project.previewHost}
         </span>
-      </div>
-
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "1.1fr 0.9fr",
-          gap: "10px",
-          alignItems: "center",
-          margin: "8px 0",
-        }}
-      >
-        <div
-          style={{
-            background: "rgba(255,255,255,0.03)",
-            border: "1px solid rgba(255,255,255,0.07)",
-            borderRadius: "10px",
-            padding: "10px",
-          }}
-        >
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "7px",
-              color: meta.accent,
-              fontSize: "11px",
-              fontWeight: 600,
-              marginBottom: "8px",
-            }}
-          >
-            <Icon size={14} />
-            <span style={{ color: "var(--ink-primary)" }}>{meta.badge}</span>
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
-            {meta.metrics.map((m) => (
-              <div
-                key={m}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  fontFamily: "var(--font-mono), monospace",
-                  fontSize: "10px",
-                  color: "var(--ink-secondary)",
-                }}
-              >
-                <span>{m}</span>
-                <Activity size={10} style={{ color: meta.accent }} />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div
-          style={{
-            background: "rgba(255,255,255,0.025)",
-            border: "1px solid rgba(255,255,255,0.06)",
-            borderRadius: "10px",
-            padding: "10px",
-            height: "100%",
-            display: "flex",
-            alignItems: "flex-end",
-            justifyContent: "space-between",
-            gap: "6px",
-            minHeight: "82px",
-          }}
-        >
-          {meta.bars.map((pct, i) => (
-            <div
-              key={i}
-              style={{
-                flex: 1,
-                height: `${pct}%`,
-                borderRadius: "5px 5px 2px 2px",
-                background:
-                  i === meta.bars.length - 1
-                    ? "var(--accent-gradient)"
-                    : "rgba(255,255,255,0.12)",
-              }}
-            />
-          ))}
-        </div>
-      </div>
-
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          fontFamily: "var(--font-mono), monospace",
-          fontSize: "10px",
-          color: "var(--ink-muted)",
-        }}
-      >
-        <span>READY · PRODUCTION</span>
-        <span style={{ color: "#86efac" }}>● 200 OK</span>
-      </div>
+      )}
     </div>
   );
 }
