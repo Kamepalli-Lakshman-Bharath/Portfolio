@@ -44,7 +44,7 @@ export const metadata = {
   openGraph: {
     title: "Lakshman Bharath K — Full Stack Engineer (MERN & Python)",
     description:
-      "3+ years building scalable MERN, Next.js, Python/Django, and AI-powered cloud applications.",
+      "4 years building scalable MERN, Next.js, Node.js, Python, and AI-powered cloud applications.",
     url: "https://lakshman-bharath.vercel.app",
     siteName: "Lakshman Bharath K",
     type: "website",

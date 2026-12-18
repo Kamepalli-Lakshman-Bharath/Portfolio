@@ -18,7 +18,7 @@ export default function ExperienceSkillsSection() {
               <h2 className="section-title">Experience &amp; Skills</h2>
             </div>
             <span className="section-subtitle">
-              3+ years · MERN, Next.js, Python Full Stack &amp; AWS
+              4 years · MERN, Next.js, Python Full Stack &amp; AWS
             </span>
           </div>
         </Reveal>
