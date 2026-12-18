@@ -55,8 +55,8 @@ export const portfolioData = {
   projects: [
     {
       id: "creators-app",
-      title: "Creators.app — 1:1 Bookings & Creator Hub",
-      subtitle: "Creator Monetization, Call Scheduling & Custom Site Builder",
+      title: "Purplemerit (Creators.app)",
+      subtitle: "1:1 Bookings, Availability & Creator Storefront Builder",
       category: "fullstack",
       description:
         "Interactive creator platform enabling creators to customize a branded storefront, set weekly availability rules, prevent double-bookings, and manage paid 1:1 fan & brand video/voice call requests.",
